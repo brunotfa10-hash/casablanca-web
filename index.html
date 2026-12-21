@@ -73,7 +73,10 @@ header.top.solid .igb:hover{background:var(--bg2)}
 .slide>img,.slide>video,.slide>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,16,14,.55) 0,rgba(18,16,14,0) 20%,rgba(18,16,14,.25) 40%,rgba(18,16,14,.9) 78%)}
 .hero .hcopy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(28px,5vw,56px)}
-.hero h1{font-size:clamp(38px,7.4vw,96px);text-transform:uppercase;letter-spacing:-.05em;line-height:.95;max-width:12ch}
+@font-face{font-family:'Great Vibes';src:url(fonts/great-vibes.woff2) format('woff2');font-weight:400;font-display:swap}
+.hero h1{font-family:'Great Vibes',cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1;max-width:none}
+.hero h1 .t1{display:block;font-size:clamp(68px,13vw,168px)}
+.hero h1 .t2{display:block;font-size:clamp(34px,5.6vw,72px);color:#E8D3A8;margin-top:-.1em;padding-left:.4em}
 .hero .sub{display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 26px;font-size:15px;color:rgba(246,241,235,.86)}
 .hero .sub span{display:flex;align-items:center;gap:8px}
 .hero .sub span::before{content:"";width:5px;height:5px;border-radius:50%;background:#CFAE74}
@@ -283,7 +286,7 @@ footer img{height:56px;width:auto}
   <div class="slides" id="slides" tabindex="0" aria-label="Fotos del hotel"></div>
   <div class="hcopy">
     <div class="wrap">
-      <h1>Casablanca, a pasos del mar de Pinamar</h1>
+      <h1><span class="t1">Casablanca</span><span class="t2">a pasos del mar</span></h1>
       <div class="sub"><span>150 m de la playa</span><span>400 m del centro</span><span>Pileta climatizada</span><span>Desde 1954</span></div>
       <div class="row">
         <div class="ctas"><a class="btn light" href="#reservar">Consultar disponibilidad</a><a class="btn ghost" href="#habitaciones">Ver habitaciones</a></div>

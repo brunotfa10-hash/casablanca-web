@@ -337,6 +337,168 @@ header.top:not(.solid)~.wa-float{opacity:0;visibility:hidden}
   </div>
 </section>
 
+<!-- FIESTAS: inicio. Se muestra hasta el 6 de enero de 2027 y después se apaga solo. Para sacarlo, borrar hasta "FIESTAS: fin". -->
+<style>
+.fx-garland{position:absolute;z-index:3;left:0;top:calc(70px + env(safe-area-inset-top,0px));width:100%;height:120px;pointer-events:none;overflow:visible}
+.fx-garland .b{animation:fx-tw 3.6s ease-in-out infinite}
+@keyframes fx-tw{0%,100%{opacity:1}50%{opacity:.45}}
+.fx-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-bottom:22px;border:1px solid #CFAE74;border-radius:999px;background:rgba(18,16,14,.55);color:#F3DFB4;font-size:14px;font-weight:600;text-decoration:none}
+.fx{position:relative;overflow:hidden;background:#12100E;color:#F6F1EB;text-align:center}
+.fx[hidden]{display:none}
+.fx canvas{position:absolute;inset:0;width:100%;height:100%}
+.fx .wrap{position:relative;padding-block:clamp(56px,8vw,104px)}
+.fx h2{text-transform:none;letter-spacing:0}
+.fx h2 .s{display:block;font:400 clamp(44px,7vw,88px)/1 'Great Vibes',cursive;color:#E8D3A8}
+.fx h2 .y{display:block;font-size:clamp(min(34vw,128px),29vw,360px);font-weight:500;line-height:.86;letter-spacing:-.06em;margin-left:-.06em;color:#F6F1EB}
+.fx-count{display:flex;justify-content:center;gap:clamp(18px,4vw,52px);margin-top:clamp(36px,5vw,60px);font-variant-numeric:tabular-nums}
+.fx-count b{display:block;font-size:clamp(32px,5vw,56px);font-weight:500;line-height:1.1;letter-spacing:-.03em}
+.fx-count span{font-size:14px;color:#D9CDBD}
+.fx-count[hidden]{display:none}
+.fx p{max-width:44ch;margin:28px auto 26px;font-size:17px;color:#EDE4D6}
+</style>
+<section class="fx" id="fiestas" aria-label="Felices fiestas" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2><span class="s">Esperando el</span> <span class="y">2027</span></h2>
+    <div class="fx-count" role="timer" aria-label="Cuenta regresiva para el 2027">
+      <div><b data-u="d">0</b><span>días</span></div>
+      <div><b data-u="h">00</b><span>horas</span></div>
+      <div><b data-u="m">00</b><span>min</span></div>
+      <div><b data-u="s">00</b><span>seg</span></div>
+    </div>
+    <p>Gracias por acompañarnos este año. Que el próximo te encuentre cerca del mar.</p>
+    <a class="btn light" href="#reservar">Consultar por el verano</a>
+  </div>
+</section>
+<script>
+(()=>{
+const NY=Date.parse('2027-01-01T00:00:00-03:00'), END=Date.parse('2027-01-07T00:00:00-03:00');
+if(Date.now()>=END)return;
+const hero=document.querySelector('#inicio'), box=document.querySelector('#fiestas');
+if(!hero||!box)return;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+box.hidden=false;
+
+/* Portada: saludo y aviso */
+const t2=hero.querySelector('h1 .t2');
+const pill=document.createElement('a');
+pill.className='fx-pill';pill.href='#fiestas';
+hero.querySelector('h1').before(pill);
+
+/* Guirnalda de pino con luces */
+const NS='http://www.w3.org/2000/svg';
+const g=document.createElementNS(NS,'svg');
+g.setAttribute('class','fx-garland');g.setAttribute('aria-hidden','true');
+hero.append(g);
+let gw=0;
+const garland=()=>{
+  const W=hero.clientWidth;if(W===gw)return;gw=W;
+  const n=Math.max(2,Math.round(W/300)),sw=W/n,dip=Math.min(52,sw*.2);
+  const at=x=>{const u=(x%sw)/sw;return 6+dip*4*u*(1-u)};
+  const need=['','',''];
+  for(let x=-4;x<W+4;x+=1.5){
+    const y=at(Math.max(0,x)),a=rnd(0,Math.PI*2),l=rnd(7,15);
+    need[Math.floor(rnd(0,3))]+=`M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l*.8+2).toFixed(1)}`;
+  }
+  let out='<defs><radialGradient id="fxg"><stop offset="0" stop-color="#FFD98A" stop-opacity=".75"/><stop offset="1" stop-color="#FFB84D" stop-opacity="0"/></radialGradient></defs>';
+  ['#1F3A28','#35573A','#587A4C'].forEach((c,i)=>out+=`<path d="${need[i]}" stroke="${c}" stroke-width="1.7" stroke-linecap="round" fill="none"/>`);
+  const k=Math.round(sw/38);
+  for(let i=0;i<n*k;i++){
+    const x=(i+.5)*sw/k,y=at(x)+9;
+    out+=`<g class="b" style="animation-delay:-${rnd(0,3.6).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="17" fill="url(#fxg)"/><circle cx="${x}" cy="${y}" r="4" fill="#FFF0C9"/></g>`;
+  }
+  for(let i=1;i<n;i++){
+    const x=i*sw;
+    out+=`<path d="M${x} 6V34" stroke="#CFAE74"/><circle cx="${x}" cy="45" r="11" fill="#B5893F"/><circle cx="${x-3.5}" cy="41" r="3" fill="#F7E3B5"/>`;
+  }
+  g.innerHTML=out;
+};
+garland();addEventListener('resize',garland);
+
+/* Cuenta regresiva: hora de Argentina */
+const U={};box.querySelectorAll('[data-u]').forEach(e=>U[e.dataset.u]=e);
+const two=v=>String(v).padStart(2,'0');
+let done=null;
+const tick=()=>{
+  const left=NY-Date.now(),now=left<=0;
+  if(now!==done){
+    done=now;
+    t2.textContent=now?'te desea un feliz 2027':'te desea felices fiestas';
+    if(now){
+      pill.textContent='¡Feliz año nuevo!';
+      box.querySelector('.s').textContent='Feliz';
+      box.querySelector('.fx-count').hidden=true;
+      box.querySelector('p').textContent='Gracias por empezar el año con nosotros. Que te encuentre cerca del mar.';
+      clearInterval(timer);
+    }
+  }
+  if(now)return;
+  const s=Math.ceil(left/1000),d=Math.floor(s/86400),h=Math.floor(s/3600)%24;
+  U.d.textContent=d;U.h.textContent=two(h);U.m.textContent=two(Math.floor(s/60)%60);U.s.textContent=two(s%60);
+  U.d.nextElementSibling.textContent=d===1?'día':'días';
+  const txt=d>1?`Faltan ${d} días para el 2027`:d===1?'Falta 1 día para el 2027':'Esta noche llega el 2027';
+  if(pill.textContent!==txt)pill.textContent=txt;
+};
+const timer=setInterval(tick,1000);tick();
+
+/* Fuegos artificiales sobre el mar */
+const cv=box.querySelector('canvas'),cx=cv.getContext('2d');
+const sky=document.createElement('canvas'),sx=sky.getContext('2d');
+const COL=['#FFD98A','#FFC861','#FFF0C9','#E9A94F','#E58E73','#9CC9C4'];
+let W=0,H=0,hz=0,R=1,P=[],next=0,raf=0,last=0,seen=false,side=0;
+const size=()=>{
+  const w=box.clientWidth,h=box.clientHeight;if(w===W&&h===H)return;
+  R=Math.min(devicePixelRatio||1,1.5);W=w;H=h;
+  hz=Math.round(box.querySelector('.y').getBoundingClientRect().bottom-box.getBoundingClientRect().top+4);
+  cv.width=W*R;cv.height=H*R;sky.width=W*R;sky.height=hz*R;
+  P=[];if(still)poster();
+};
+const burst=(x,y)=>{
+  const c=COL[Math.floor(rnd(0,COL.length))],n=W<700?54:96,v=rnd(2.3,3.7)*(W<700?.62:1);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rnd(-.05,.05),q=v*(i%3?1:.55)*rnd(.9,1.08);P.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,l:1,k:rnd(.009,.015),c})}
+};
+const place=()=>{side^=1;const e=rnd(.06,.28);burst(W*(side?e:1-e),hz*rnd(.16,.55))};
+const step=f=>{
+  sx.setTransform(R,0,0,R,0,0);
+  sx.globalCompositeOperation='destination-out';sx.globalAlpha=1;sx.fillStyle=`rgba(0,0,0,${1-Math.pow(.87,f)})`;sx.fillRect(0,0,W,hz);
+  sx.globalCompositeOperation='lighter';sx.lineWidth=2.4;sx.lineCap='round';
+  P=P.filter(p=>p.l>0);
+  for(const p of P){
+    const ox=p.x,oy=p.y,dr=Math.pow(.982,f);
+    p.x+=p.vx*f;p.y+=p.vy*f;p.vx*=dr;p.vy=p.vy*dr+.018*f;p.l-=p.k*f;
+    sx.globalAlpha=Math.min(1,p.l*1.6);sx.strokeStyle=p.c;sx.beginPath();sx.moveTo(ox,oy);sx.lineTo(p.x,p.y);sx.stroke();
+  }
+};
+const paint=t=>{
+  cx.setTransform(R,0,0,R,0,0);cx.globalAlpha=1;
+  let q=cx.createLinearGradient(0,0,0,hz);q.addColorStop(0,'#12100E');q.addColorStop(1,'#2B2119');
+  cx.fillStyle=q;cx.fillRect(0,0,W,hz);
+  q=cx.createLinearGradient(0,hz,0,H);q.addColorStop(0,'#1C2323');q.addColorStop(1,'#12100E');
+  cx.fillStyle=q;cx.fillRect(0,hz,W,H-hz);
+  cx.drawImage(sky,0,0,W,hz);
+  const sea=H-hz,st=4;
+  for(let y=0;y<sea;y+=st){
+    const u=y/sea,src=hz*(1-u)-st;if(src<0)break;
+    cx.globalAlpha=.42*(1-u);
+    cx.drawImage(sky,0,src*R,W*R,st*R,Math.sin(y*.32+t*.0016)*(2+u*9),hz+y,W,st);
+  }
+  cx.globalAlpha=.5;cx.fillStyle='#CFAE74';cx.fillRect(0,hz,W,1);
+};
+const poster=()=>{place();place();place();for(let i=0;i<34;i++)step(1);paint(0)};
+const loop=t=>{
+  const f=Math.min(3,(t-(last||t))/16.7);last=t;
+  if(t>next){place();next=t+rnd(550,1300)}
+  step(f);paint(t);raf=requestAnimationFrame(loop);
+};
+const run=()=>{cancelAnimationFrame(raf);last=0;if(seen&&!still)raf=requestAnimationFrame(loop)};
+new ResizeObserver(size).observe(box);size();if(!still)paint(0);
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()}).observe(box);
+})();
+</script>
+<!-- FIESTAS: fin -->
+
+
 <style>
 .promo{background:var(--gold);color:#FFFDF9;border-bottom:1px solid var(--line)}
 .promo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:clamp(24px,3.5vw,36px)}
